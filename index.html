@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practico 5</title>
+    <style>
+
+        body {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; 
+    padding-top: 50px;
+    min-height: 100vh;
+    background-color: #fff8e1;
+    margin: 0;
+    font-family: sans-serif;
+}
+
+.menu-container {
+    width: 250px;
+    border: 1px solid #ffb74d;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.menu-header {
+    background-color: #ff9800; 
+    color: white;
+    padding: 10px 15px;
+    cursor: pointer;
+    text-align: center;
+    font-weight: bold;
+}
+
+.menu-content {
+    transition: height 0.4s ease-in-out;   
+    height: 0;
+    overflow: hidden; 
+    background-color: #ffe0b2; 
+}
+
+.menu-item {
+    padding: 8px 15px;
+    border-top: 1px solid #ffb74d;
+    cursor: pointer;
+}
+
+.menu-item:hover {
+    background-color: #ffcc80;
+}
+
+    </style>
+</head>
+<body>
+
+    <div class="menu-container">
+        <div id="menu-header" class="menu-header">
+            Menú
+        </div>
+
+        <div id="menu-content" class="menu-content">
+            <div class="menu-item">Opción 1</div>
+            <div class="menu-item">Opción 2</div>
+            <div class="menu-item">Opción 3</div>
+            </div>
+    </div>
+
+    <script>
+
+        document.addEventListener('DOMContentLoaded', () => {
+    const menuHeader = document.getElementById('menu-header');
+    const menuContent = document.getElementById('menu-content');
+
+    function toggleMenu() {
+        menuContent.classList.toggle('open');
+        
+        if (menuContent.classList.contains('open')) {
+            menuContent.style.height = menuContent.scrollHeight + 'px';
+            
+            console.log(`Menú abierto. Altura calculada: ${menuContent.scrollHeight}px`);
+        } else {
+            menuContent.style.height = '0px';
+            
+            console.log('Menú cerrado.');
+        }
+    }
+
+    menuHeader.addEventListener('click', toggleMenu);
+});
+
+    </script>
+    
+</body>
+</html>
